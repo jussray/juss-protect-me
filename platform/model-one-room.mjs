@@ -8,6 +8,7 @@ export function createModelOneRoom(opts = {}) {
   return createFounderRoom({
     statsProvider: opts.statsProvider || null,
     membersProvider: opts.membersProvider || null,
+    museProvider: opts.museProvider || null,
     brand: {
       bg: '#0a0703',
       glow: '#3a2a10',

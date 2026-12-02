@@ -1,6 +1,7 @@
 import { createModelOneRoom } from './platform/model-one-room.mjs';
 import { createPayments } from './platform/payments.mjs';
 import { createStore, listUsers, statsFromStore } from './platform/store.mjs';
+import { createMuseProvider } from './src/muse-provider.mjs';
 import { createEdgeShield } from './platform/edge-shield.mjs';
 
 // Model One's first Worker entry (founder-gated decision, launch 2026-10-25):
@@ -10,8 +11,8 @@ const app = {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     const store = createStore(env);
-    if (pathname === '/founder' || pathname.startsWith('/founder/') || pathname === '/api/founder/state') {
-      return createModelOneRoom({ statsProvider: () => statsFromStore(store), membersProvider: () => listUsers(store) }).fetch(request, env);
+    if (pathname === '/founder' || pathname.startsWith('/founder/') || pathname === '/api/founder/state' || pathname === '/founder/muse') {
+      return createModelOneRoom({ statsProvider: () => statsFromStore(store), membersProvider: () => listUsers(store), museProvider: createMuseProvider(env) }).fetch(request, env);
     }
     if (pathname === '/buy' || pathname === '/webhooks/stripe' || pathname === '/checkout' || pathname.startsWith('/checkout/') || pathname === '/account' || pathname === '/account/rotate' || pathname === '/account/policy') {
       return createPayments({ store }).fetch(request, env);
