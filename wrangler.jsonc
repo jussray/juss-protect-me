@@ -39,6 +39,16 @@
         "binding": "USERS_KV",
         "id": "3f428e9a9ec342269d7897488ea32390"
       }
+    ],
+    "ratelimits": [
+      {
+        "name": "SHIELD_RATE_LIMITER",
+        "namespace_id": "21001001",
+        "simple": {
+          "limit": 120,
+          "period": 60
+        }
+      }
     ]
   }
 }
