@@ -1,6 +1,7 @@
 import { createModelOneRoom } from './platform/model-one-room.mjs';
 import { createPayments } from './platform/payments.mjs';
 import { createStore, listUsers, statsFromStore } from './platform/store.mjs';
+import { createEdgeShield } from './platform/edge-shield.mjs';
 
 // Model One's first Worker entry (founder-gated decision, launch 2026-10-25):
 // serves the static site plus the product platform routes — founder room,
@@ -42,12 +43,17 @@ const RESPONSE_HEADERS = Object.freeze({
 
 export default {
   async fetch(request, env, ctx) {
-    const result = await app.fetch(request, env);
+    const result = await createEdgeShield(app).fetch(request, env, ctx);
     const headers = new Headers(result.headers);
     const path = new URL(request.url).pathname;
     for (const [key, value] of Object.entries(RESPONSE_HEADERS)) headers.set(key, value);
     if (path === '/founder' || path.startsWith('/founder/') || path === '/checkout' || path.startsWith('/checkout/') || path === '/buy' || path === '/account' || path === '/account/rotate' || path === '/account/policy') {
       headers.set('Content-Security-Policy', "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests");
+    }
+    // Only the guided checkup app needs same-origin JS and service-worker access.
+    // All marketing, admin and API routes retain their stricter policies.
+    if (path === '/app' || path === '/app.html') {
+      headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'");
     }
     if (path === '/api' || path.startsWith('/api/')) headers.set('Cache-Control', 'no-store');
     return new Response(result.body, { status: result.status, statusText: result.statusText, headers });

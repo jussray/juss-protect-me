@@ -9,7 +9,17 @@
   "kv_namespaces": [
     {
       "binding": "USERS_KV",
-      "id": "d7c8c098e18b4b78ad9596fc5a9372bf"
+      "id": "e14225163c7c4fd4bb14bcc9e8f5f610"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "SHIELD_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 120,
+        "period": 60
+      }
     }
   ],
   "assets": {
