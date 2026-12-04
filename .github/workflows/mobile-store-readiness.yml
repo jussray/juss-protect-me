@@ -2,9 +2,7 @@ name: Protect One Mobile Source Readiness
 on:
   push:
     branches: [main, feat/protect-one-native-review-20261203]
-    paths: ['mobile/**', 'src/model-one.mjs', 'src/threat-review.mjs', '.github/workflows/mobile-store-readiness.yml']
   pull_request:
-    paths: ['mobile/**', 'src/model-one.mjs', 'src/threat-review.mjs', '.github/workflows/mobile-store-readiness.yml']
 permissions:
   contents: read
 jobs:
