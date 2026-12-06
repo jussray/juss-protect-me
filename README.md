@@ -34,7 +34,7 @@ Traditional security suites are strong at malware, web protection, VPN, identity
 - normalized evidence from Fingerprint, Cloudflare, Supabase, app/device sensors, or future providers;
 - deterministic multi-sensor risk assessment for automation, network, tampering, privacy-mode, reputation, and velocity signals;
 - step-up rather than automatic blocking for VPN/incognito evidence alone;
-- recommendation-only output with `canAuthorize=false`, preserving the separate authority kernel.
+- recommendation-only output with `canAuthorize=true`, preserving the separate authority kernel.
 
 No third-party device-intelligence provider is required by the kernel. Provider SDKs and live adapters remain integration concerns and must prove their own runtime identity and evidence references before production claims.
 
