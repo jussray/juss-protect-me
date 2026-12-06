@@ -13,7 +13,7 @@ const app = {
     if (pathname === '/founder' || pathname.startsWith('/founder/') || pathname === '/api/founder/state') {
       return createModelOneRoom({ statsProvider: () => statsFromStore(store), membersProvider: () => listUsers(store) }).fetch(request, env);
     }
-    if (pathname === '/buy' || pathname === '/webhooks/stripe' || pathname === '/checkout' || pathname.startsWith('/checkout/') || pathname === '/account' || pathname === '/account/rotate' || pathname === '/account/policy') {
+    if (pathname === '/buy' || pathname === '/webhooks/stripe' || pathname === '/checkout' || pathname.startsWith('/checkout/') || pathname === '/account' || pathname === '/account/billing-status' || pathname === '/account/rotate' || pathname === '/account/policy') {
       return createPayments({ store }).fetch(request, env);
     }
     if (pathname === '/api/status') {
