@@ -274,7 +274,15 @@ test('central membership status is bearer-authenticated, read-only and site-scop
   }}};
   const request=(headers={},method='GET')=>new Request('https://site.example/account/billing-status?product=protect_two',{method,headers});
   assert.equal((await payments.fetch(request(),env)).status,401);
+  for (const malformed of ['Basic visitor-fixture', 'Bearer visitor fixture', 'Bearer visitor,fixture', 'Bearer ' + 'x'.repeat(8193)]) {
+    const malformedResponse=await payments.fetch(request({authorization:malformed}),env);
+    assert.equal(malformedResponse.status,401);
+    assert.equal(malformedResponse.headers.get('cache-control'),'no-store');
+  }
   assert.equal((await payments.fetch(request({authorization:'Bearer visitor-fixture'}),{})).status,503);
+  assert.equal((await payments.fetch(request({authorization:'Bearer visitor-fixture'}),{
+    ...env,JUSSPAY_MEMBERSHIP_READ_ENABLED:'false',
+  })).status,503);
   assert.equal((await payments.fetch(request({authorization:'Bearer visitor-fixture'},'POST'),env)).status,405);
   assert.equal(calls,0);
   const res=await payments.fetch(request({authorization:'Bearer visitor-fixture'}),env);

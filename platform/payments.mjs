@@ -95,7 +95,7 @@ export function createPayments({ store, fetchImpl = fetch }) {
         });
         if (request.method !== 'GET') return reply({error:'method_not_allowed'},405);
         const authorization = request.headers.get('authorization');
-        if (!authorization || !/^Bearer [^\\s,]+$/.test(authorization) || authorization.length>8192)
+        if (!authorization || !/^Bearer [^\s,]+$/.test(authorization) || authorization.length>8192)
           return reply({error:'authentication_required'},401);
         if (env.JUSSPAY_MEMBERSHIP_READ_ENABLED !== 'true' || typeof env.JUSSPAY?.fetch !== 'function')
           return reply({error:'billing_unavailable'},503);
