@@ -4,6 +4,27 @@
 
 Model One is the consumer-facing Protect Me system: device, browser, identity, scam, privacy, family, and recovery protection built around one rule: **security claims must carry proof, and proof never grants itself authority.**
 
+## Install
+
+Requires Node.js >= 20. Zero runtime dependencies.
+
+```sh
+git clone https://github.com/jussray/juss-protect-me.git
+cd juss-protect-me
+npm install
+npm link            # puts the `juss-protect-me` CLI on your PATH
+juss-protect-me --help
+juss-protect-me check        # install self-check: synthetic threat
+                             # evaluation + signed receipt round-trip
+npm run install:smoke        # clean-room proof: pack, install into a
+                             # scratch consumer dir, run the installed CLI
+npm test                     # full unit suite
+```
+
+The library modules under `src/` are also importable via the package
+exports map (`./model-one`, `./hallway`, `./authority`,
+`./counter-pressure`, `./device-evidence`).
+
 ## Why Model One exists
 
 Traditional security suites are strong at malware, web protection, VPN, identity monitoring, and scam detection. Model One is designed to compete there while adding a stricter evidence contract:
