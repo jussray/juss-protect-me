@@ -4,6 +4,16 @@
   "private": true,
   "description": "Protect Me Model One — privacy-first personal cyber defense with intent-bound authority, identity-bound evidence, EXPAND hallways, and authorized active counter-pressure.",
   "type": "module",
+  "bin": {
+    "juss-protect-me": "cli.mjs"
+  },
+  "files": [
+    "src/",
+    "cli.mjs",
+    "scripts/install-smoke.mjs",
+    "README.md",
+    "LICENSE"
+  ],
   "exports": {
     "./model-one": "./src/model-one.mjs",
     "./hallway": "./src/hallway.mjs",
@@ -16,7 +26,9 @@
     "test:hallway": "node --test test/hallway.test.mjs",
     "test:authority": "node --test test/authority.test.mjs",
     "test:pressure": "node --test test/counter-pressure.test.mjs",
-    "test:device": "node --test test/device-evidence.test.mjs"
+    "test:device": "node --test test/device-evidence.test.mjs",
+    "check": "node cli.mjs check",
+    "install:smoke": "node scripts/install-smoke.mjs"
   },
   "engines": {
     "node": ">=20"
