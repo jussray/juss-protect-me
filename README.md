@@ -4,26 +4,9 @@
 
 Model One is the consumer-facing Protect Me system: device, browser, identity, scam, privacy, family, and recovery protection built around one rule: **security claims must carry proof, and proof never grants itself authority.**
 
-## Install
+## Customer installation
 
-Requires Node.js >= 20. Zero runtime dependencies.
-
-```sh
-git clone https://github.com/jussray/juss-protect-me.git
-cd juss-protect-me
-npm install
-npm link            # puts the `juss-protect-me` CLI on your PATH
-juss-protect-me --help
-juss-protect-me check        # install self-check: synthetic threat
-                             # evaluation + signed receipt round-trip
-npm run install:smoke        # clean-room proof: pack, install into a
-                             # scratch consumer dir, run the installed CLI
-npm test                     # full unit suite
-```
-
-The library modules under `src/` are also importable via the package
-exports map (`./model-one`, `./hallway`, `./authority`,
-`./counter-pressure`, `./device-evidence`).
+Customer installation materials and software distribution are intended for authenticated accounts with a verified product entitlement. JussPay is the designated billing authority. Customer download availability has not yet been verified. This public overview is not an installation or access grant. Existing security policies and evidence requirements remain in force.
 
 ## Why Model One exists
 
@@ -59,11 +42,7 @@ Traditional security suites are strong at malware, web protection, VPN, identity
 
 No third-party device-intelligence provider is required by the kernel. Provider SDKs and live adapters remain integration concerns and must prove their own runtime identity and evidence references before production claims.
 
-Run:
 
-```bash
-npm test
-```
 
 ## Model One supremacy target
 
