@@ -20,6 +20,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Test release gate with synthetic evidence
+        run: node --test scripts/release-ci-gate.test.mjs
       - name: Verify public README customer access boundary
         run: |
           node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; const s=fs.readFileSync('README.md','utf8'); assert.match(s,/Customer installation/); assert.doesNotMatch(s,/git clone|npm link|npm install|npm pack|npx /i);"
