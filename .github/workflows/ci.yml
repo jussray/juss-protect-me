@@ -1,7 +1,7 @@
 name: Model One CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/customer-install-docs-boundary-20261210']
   pull_request:
   workflow_dispatch:
 permissions:
@@ -20,6 +20,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Verify public README customer access boundary
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; import assert from 'node:assert/strict'; const s=fs.readFileSync('README.md','utf8'); assert.match(s,/Customer installation/); assert.doesNotMatch(s,/git clone|npm link|npm install|npm pack|npx /i);"
       - name: Install Chromium for desktop and mobile Playwright
         run: npx playwright install --with-deps chromium
       - name: Verify public front door and closed enrollment in local Worker
