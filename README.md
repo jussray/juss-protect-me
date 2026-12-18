@@ -55,7 +55,7 @@ Traditional security suites are strong at malware, web protection, VPN, identity
 - normalized evidence from Fingerprint, Cloudflare, Supabase, app/device sensors, or future providers;
 - deterministic multi-sensor risk assessment for automation, network, tampering, privacy-mode, reputation, and velocity signals;
 - step-up rather than automatic blocking for VPN/incognito evidence alone;
-- recommendation-only output with `canAuthorize=true`, preserving the separate authority kernel.
+- recommendation-only output with `canAuthorize=false`, preserving the separate authority kernel.
 
 No third-party device-intelligence provider is required by the kernel. Provider SDKs and live adapters remain integration concerns and must prove their own runtime identity and evidence references before production claims.
 
@@ -100,3 +100,11 @@ They may exchange evidence through a documented contract, but they do not share 
 ## Status
 
 `KERNEL_IMPLEMENTED / DEVICE_EVIDENCE_CONTRACT_IMPLEMENTED / LIVE_SENSOR_INTEGRATION_NOT_YET_PROVEN / PRODUCT_NOT_YET_LAB_VALIDATED`
+
+## Medusa decision integrity integration
+
+Model One exports `src/medusa-guard.mjs` as an evidence-only veto layer for automated recommendations. It requires an independently pinned SHA-256 digest of the offline Medusa assessment export, exact target scope, an eligible checker verdict, and evidence-only authority semantics. The composed `authorizeWithMedusaReview` path also requires the existing fresh HMAC-signed threat receipt, current model/sensor identity, bound recommendation, and separate member policy. It never executes an action.
+
+The offline A–D assessment checker currently lives in Protect Me Model Two. Model One consumes only a manually supplied, independently pinned export; there is no automatic cross-service transport or production containment integration. The adapter is library-level, not a deployed sensor or actuator. Source quotes, reviewer identity, privacy review, consent, and operation idempotency remain separate requirements.
+
+Run `npm test` to cover report tampering, signature, freshness, scope, veto, and authority separation.
