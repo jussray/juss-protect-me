@@ -29,7 +29,8 @@
     "test:pressure": "node --test test/counter-pressure.test.mjs",
     "test:device": "node --test test/device-evidence.test.mjs",
     "check": "node cli.mjs check",
-    "install:smoke": "node scripts/install-smoke.mjs"
+    "install:smoke": "node scripts/install-smoke.mjs",
+    "test:medusa": "node --test test/medusa-guard.test.mjs"
   },
   "engines": {
     "node": ">=20"
