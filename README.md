@@ -2,7 +2,7 @@
 
 ## Current source evidence — 2026-12-20
 
-**Current main:** `d1381d3f4477c198bf0b3b19b0465eaf63c28ad7`. The exact-main Model One CI and Repo Reality Evidence workflows passed.
+**Application-code commit audited:** `d1381d3f4477c198bf0b3b19b0465eaf63c28ad7`. This README status addition is documentation-only. The exact-main Model One CI and Repo Reality Evidence workflows passed.
 
 This proves the tested library/CLI and deterministic evidence contracts. It does **not** prove a consumer app deployment, a live third-party device-intelligence integration, endpoint-protection efficacy, malware/ransomware parity, or superiority to an independent security suite. Provider adapters remain integration work and require their own live runtime receipts. Keep the product's own "supremacy target" below as a target, not a present-tense result.
 
