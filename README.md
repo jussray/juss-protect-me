@@ -1,4 +1,21 @@
-# Juss Protect Me — Model One
+# Juss Protect Me — Model One | Personal Cybersecurity
+
+**Personal cybersecurity and privacy-first threat assessment for people, families and their digital identities.**
+
+Model One is the human-defense layer of the Juss & Co. security portfolio. It turns normalized device and identity observations into explainable risk assessments, reversible protective recommendations and integrity-bound evidence.
+
+| Defensive domain | Current source capability |
+|---|---|
+| Threat assessment | Categorizes supplied malware, ransomware, phishing, scam, deepfake and account-takeover events |
+| Identity and device risk | Normalizes privacy-preserving device observations and assesses risk |
+| Response governance | Separates containment recommendations from authorization |
+| Evidence integrity | HMAC-signed receipts when configured; explicit staleness and sensitive-field rejection |
+
+**Who it serves:** individuals, families and security-conscious application teams evaluating personal cyber risk.
+
+**Security boundary:** this is an implemented assessment and evidence kernel, not a validated endpoint antivirus, network scanner, managed SOC or deployed consumer security suite. Live sensor integrations and independent effectiveness testing remain release gates. Never treat a recommendation or receipt as permission to act.
+
+---
 
 ## Current source evidence — 2026-12-20
 
