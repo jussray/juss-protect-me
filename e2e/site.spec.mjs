@@ -7,7 +7,7 @@ test('Model One desktop and phones preserve distinct branding, layout and closed
     expect(home?.status()).toBe(200);
     await expect(page).toHaveTitle('Juss Protect Me | Juss & Co.');
     await expect(page.locator('#hero-title')).toBeVisible();
-    await expect(page.locator('.hero-portrait')).toBeVisible();
+    await expect(page.locator('.hero .pg-ref-portrait svg')).toBeVisible();
     await expect(page.locator('.feature-card')).toHaveCount(4);
     if (width >= 1021) {
       const panelHeight = await page.locator('.hero').evaluate(el => el.getBoundingClientRect().height);
@@ -189,4 +189,25 @@ test('checkup route preserves a narrow same-origin script policy', async ({ requ
   expect(response.status()).toBe(200);
   expect(response.headers()['content-security-policy']).toContain("script-src 'self'");
   expect(response.headers()['content-security-policy']).toContain("form-action 'none'");
+});
+
+test('the welcome scenery loads and enters the existing product on phone and desktop', async ({ page, request }) => {
+  const art = await request.get('/protect-welcome-reference.jpg');
+  expect(art.status()).toBe(200);
+  expect(art.headers()['content-type']).toContain('image/jpeg');
+  for (const [width, height] of [[390, 844], [1280, 800]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await nav.getByRole('link', { name: 'Welcome', exact: true }).click();
+    await expect(page).toHaveURL((url) => ['/welcome', '/welcome.html'].includes(url.pathname));
+    await expect(page.locator('main .pg-ref-portrait svg')).toBeVisible();
+    await expect(page.locator('main .pg-ref-portrait image')).toHaveAttribute('href', '/protect-welcome-reference.jpg');
+    await page.getByRole('link', { name: 'Enter Model One' }).click();
+    await expect(page).toHaveURL((url) => url.pathname === '/');
+    await expect(page.locator('.hero .pg-ref-portrait svg')).toBeVisible();
+    await page.getByRole('link', { name: /Try the Free Checkup/ }).click();
+    await expect(page).toHaveURL((url) => ['/app', '/app.html'].includes(url.pathname));
+    await expect(page.locator('#c0-0')).toBeVisible();
+  }
 });
