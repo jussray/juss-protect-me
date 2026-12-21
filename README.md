@@ -15,6 +15,15 @@ Model One is the human-defense layer of the Juss & Co. security portfolio. It tu
 
 **Security boundary:** this is an implemented assessment and evidence kernel, not a validated endpoint antivirus, network scanner, managed SOC or deployed consumer security suite. Live sensor integrations and independent effectiveness testing remain release gates. Never treat a recommendation or receipt as permission to act.
 
+## JussPay plan contract
+
+| Customer tier | USD amount | Current source status |
+|---|---:|---|
+| Everyday | $4.99 | Published test-mode fixture only |
+| Business | $9.99 | Founder-priced, unpublished; activation fails closed |
+
+These amounts match the JussPay subscription contract and the local Protect adapter. They are not evidence of a live price, successful checkout or fulfillment. The two tiers differ in customer-type pricing only, not features. JussPay remains the billing authority; paid distribution requires verified entitlement and live activation approval.
+
 ---
 
 ## Current source evidence — 2026-12-20
