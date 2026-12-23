@@ -3,7 +3,7 @@
 
 - [Home](https://protect.jussco.company/)
 - [How it works](https://protect.jussco.company/how-it-works)
-- [Products](https://protect.jussco.company/products.html)
-- [About](https://protect.jussco.company/about.html)
+- [Products](https://protect.jussco.company/products)
+- [About](https://protect.jussco.company/about)
 - [Support](https://protect.jussco.company/support.html)
 - [Contact](https://protect.jussco.company/contact.html)
