@@ -91,7 +91,7 @@ test('Model One product catalog navigates from home and stays honest on mobile',
     }
     await expect(page.getByText(/Live device scanning is not active/)).toBeVisible();
     await expect(page.getByRole('link', { name: /Open the checkup preview/ })).toHaveAttribute('href', '/app.html');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://protect.jussco.company/products.html');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://protect.jussco.company/products');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(1);
     await page.screenshot({ path: `test-results/model-one-products-${width}.png` });
@@ -163,23 +163,23 @@ test('Model One product page has separate SEO GEO catalog with responsive naviga
     const response = await page.goto('/products.html');
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle("Personal Cyber Safety Products | Juss Protect Me | Juss & Co.");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://protect.jussco.company/products.html');
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://protect.jussco.company/products.html');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://protect.jussco.company/products');
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', 'https://protect.jussco.company/products');
     await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toBeVisible();
     await expect(page.locator('.faq-item')).toHaveCount(3);
     for (const id of ["guided-safety-checkup","device-browser-safety","identity-scam-safety","family-privacy-recovery"]) await expect(page.locator('#' + id)).toBeVisible();
     const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
-    expect(graph.find(node => node['@type'] === 'CollectionPage').url).toBe('https://protect.jussco.company/products.html');
+    expect(graph.find(node => node['@type'] === 'CollectionPage').url).toBe('https://protect.jussco.company/products');
     const items = graph.find(node => node['@type'] === 'ItemList');
     expect(items.itemListElement).toHaveLength(4);
     expect(graph.find(node => node['@type'] === 'FAQPage').mainEntity).toHaveLength(3);
-    expect(items.itemListElement.map(node => node.item.url)).toEqual(["guided-safety-checkup","device-browser-safety","identity-scam-safety","family-privacy-recovery"].map(id => 'https://protect.jussco.company/products.html#' + id));
+    expect(items.itemListElement.map(node => node.item.url)).toEqual(["guided-safety-checkup","device-browser-safety","identity-scam-safety","family-privacy-recovery"].map(id => 'https://protect.jussco.company/products#' + id));
     expect(await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)).toBe(false);
     await page.screenshot({ path: `test-results/model-one-products-seo-${width}.png`, fullPage: true });
   }
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.status()).toBe(200);
-  expect(await sitemap.text()).toContain('https://protect.jussco.company/products.html');
+  expect(await sitemap.text()).toContain('https://protect.jussco.company/products');
   await page.goto('/app.html');
   await expect(page.getByRole('link', { name: 'explore all protection products' })).toHaveAttribute('href', '/products.html');
 });

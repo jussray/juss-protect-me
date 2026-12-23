@@ -41,6 +41,18 @@ const RESPONSE_HEADERS = Object.freeze({
   'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests",
 });
 
+function isPrivateIndexPath(path) {
+  for (let i = 0; i < 3; i += 1) {
+    try {
+      const decoded = decodeURIComponent(path);
+      if (decoded === path) break;
+      path = decoded;
+    } catch { break; }
+  }
+  path = path.replace(/\\/g, '/').replace(/\/{2,}/g, '/').toLowerCase();
+  return /^\/(?:founder|account|checkout|api|gateway|buy|webhooks)(?:\/|$)/.test(path);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const result = await createEdgeShield(app).fetch(request, env, ctx);
@@ -55,7 +67,10 @@ export default {
     if (path === '/app' || path === '/app.html') {
       headers.set('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'");
     }
-    if (path === '/api' || path.startsWith('/api/')) headers.set('Cache-Control', 'no-store');
+    if (isPrivateIndexPath(path)) {
+      headers.set('Cache-Control', 'no-store');
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+    }
     return new Response(result.body, { status: result.status, statusText: result.statusText, headers });
   },
 };
