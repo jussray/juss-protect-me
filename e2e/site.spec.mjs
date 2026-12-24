@@ -126,8 +126,15 @@ test('dedicated Juss Protect Me guide has clear navigation, SEO facts and respon
   for (const [width, height] of [[320, 740], [390, 844], [1280, 800]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
-    await expect(page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Our Purpose' })).toHaveAttribute('href', '#purpose');
+    const purpose = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Our Purpose' });
+    await expect(purpose).toHaveAttribute('href', '/about');
     await expect(page.locator('#purpose')).toBeVisible();
+    await purpose.click();
+    await expect(page).toHaveURL((url) => url.pathname === '/about' && url.hash === '');
+    await expect(page.getByRole('heading', { level: 1, name: 'About Juss Protect Me: people-first online safety' })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://protect.jussco.company/about');
+    await page.goBack();
+    await expect(page).toHaveURL((url) => url.pathname === '/' && url.hash === '');
     await expect(page.locator('.hero .btn.secondary')).toHaveAttribute('href', '/how-it-works');
     await page.locator('.hero .btn.secondary').click();
     await expect(page).toHaveURL((url) => url.pathname === '/how-it-works');
