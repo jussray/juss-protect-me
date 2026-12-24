@@ -199,9 +199,9 @@ test('checkup route preserves a narrow same-origin script policy', async ({ requ
 });
 
 test('the welcome scenery loads and enters the existing product on phone and desktop', async ({ page, request }) => {
-  const art = await request.get('/protect-welcome-reference.jpg');
+  const art = await request.get('/visual.webp');
   expect(art.status()).toBe(200);
-  expect(art.headers()['content-type']).toContain('image/jpeg');
+  expect(art.headers()['content-type']).toContain('image/webp');
   for (const [width, height] of [[390, 844], [1280, 800]]) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
@@ -209,7 +209,7 @@ test('the welcome scenery loads and enters the existing product on phone and des
     await nav.getByRole('link', { name: 'Welcome', exact: true }).click();
     await expect(page).toHaveURL((url) => ['/welcome', '/welcome.html'].includes(url.pathname));
     await expect(page.locator('main .pg-ref-portrait svg')).toBeVisible();
-    await expect(page.locator('main .pg-ref-portrait image')).toHaveAttribute('href', '/protect-welcome-reference.jpg');
+    await expect(page.locator('main .pg-ref-portrait image')).toHaveAttribute('href', '/visual.webp');
     await page.getByRole('link', { name: 'Enter Model One' }).click();
     await expect(page).toHaveURL((url) => url.pathname === '/');
     await expect(page.locator('.hero .pg-ref-portrait svg')).toBeVisible();
